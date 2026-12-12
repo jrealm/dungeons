@@ -4,7 +4,8 @@ $bundles = [];
 $relations = [];
 
 foreach ($controller->table()->getRelations() as $relation) {
-    if ($relation['type'] === 'association' && !$relation['column']->invisible()) {
+    // A column hidden by a delegated column (e.g. `cust_id.title`) still needs its options when it is used as a search filter.
+    if ($relation['type'] === 'association' && (!$relation['column']->invisible() || in_array($relation['column']->name(), $filtered ?? [], true))) {
         if (empty($relation['enable'])) {
             $foreign = table($relation['foreign']);
             $target = $foreign->{$relation['target']};

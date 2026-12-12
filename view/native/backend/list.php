@@ -78,6 +78,18 @@ $result['sub_title'] = array_pop($titles);
 
 //--
 
+$filtered = array_keys($controller->filters() ?? []);
+
+if (!$filtered) {
+    foreach ($controller->columns() ?? $table->getColumns() as $column) {
+        $relation = $column->relation();
+
+        if ($relation && $relation['type'] === 'association' && $column->delegation()) {
+            $filtered[] = $relation['column']->name();
+        }
+    }
+}
+
 require 'association.php';
 
 //--
