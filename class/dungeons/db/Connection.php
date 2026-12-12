@@ -10,7 +10,7 @@ class Connection {
         static $instance;
 
         if ($instance === null && defined('DB_NAME') && defined('DB_USER')) {
-            $instance = new Connection(DB_NAME, DB_USER, @constant('DB_PASSWORD'));
+            $instance = new Connection(DB_NAME, DB_USER, (defined('DB_PASSWORD') ? constant('DB_PASSWORD') : null));
         }
 
         return $instance;
