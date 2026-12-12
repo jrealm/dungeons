@@ -4,7 +4,7 @@ namespace dungeons\utility;
 
 use dungeons\Resource;
 
-class Fn {
+class Func {
 
     private static $functions = [];
 

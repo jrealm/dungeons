@@ -2,7 +2,7 @@
 
 namespace dungeons\service;
 
-use dungeons\utility\Fn;
+use dungeons\utility\Func;
 
 class Funpay {
 
@@ -27,7 +27,7 @@ class Funpay {
 
         logger('funpay')->info($request);
 
-        $response = Fn::http_post($args['location'], $data);
+        $response = Func::http_post($args['location'], $data);
 
         logger('funpay')->info($response);
 

@@ -2,7 +2,7 @@
 
 namespace dungeons\service;
 
-use dungeons\utility\Fn;
+use dungeons\utility\Func;
 
 class EcPay {
 

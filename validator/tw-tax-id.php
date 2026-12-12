@@ -1,11 +1,11 @@
 <?php //>
 
-use dungeons\utility\Fn;
+use dungeons\utility\Func;
 
 return new class() {
 
     public function validate($value, $options) {
-        return Fn::is_tw_tax_id($value);
+        return Func::is_tw_tax_id($value);
     }
 
 };
