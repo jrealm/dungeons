@@ -37,7 +37,7 @@ class ListController extends BackendController {
             $size = $this->positive_integer(@$form['s'], $setting['pageSize'] ?? 10);
         }
 
-        $orders = preg_split('/[, ]/', @$form['o'], 0, PREG_SPLIT_NO_EMPTY);
+        $orders = preg_split('/[, ]/', (string) @$form['o'], 0, PREG_SPLIT_NO_EMPTY);
 
         if (!$criteria && !$export && $this->passive() === true) {
             $count = 0;

@@ -134,7 +134,7 @@ function validate($value, $options) {
         $options = new ValueObject(['validation' => $options]);
     }
 
-    foreach (preg_split('/\|/', $options->validation(), 0, PREG_SPLIT_NO_EMPTY) as $type) {
+    foreach (preg_split('/\|/', (string) $options->validation(), 0, PREG_SPLIT_NO_EMPTY) as $type) {
         if (!Resource::load("validator/{$type}.php")->validate($value, $options)) {
             return $type;
         }
